@@ -1,159 +1,3 @@
-document.getElementById('skillNav').addEventListener('click', e => {
-  if (!e.target.classList.contains('category-btn')) return;
-  const id = e.target.dataset.target;
-
-  // 1. switch the highlighted tab
-  document.querySelectorAll('#skillNav .category-btn')
-          .forEach(btn => btn.classList.toggle('active', btn === e.target));
-
-  const lists = document.querySelectorAll('#skills .stack-list');
-
-  // 2. toggle list visibility
-  if (id === 'all') {
-    // show everything
-    lists.forEach(list => list.classList.remove('hidden'));
-  } else {
-    // show only the chosen category
-    lists.forEach(list => list.classList.toggle('hidden', list.id !== id));
-  }
-
-  // 3. hide skill detail when category changes
-  document.getElementById('skills-detail').classList.add('hidden');
-  document.querySelectorAll('.stack-item').forEach(item => item.classList.remove('active'));
-});
-
-// 스킬 상세 데이터 (2단계 구조: 카테고리 > 항목)
-const skillDetails = {
-  'Go': null,
-  'Python': null,
-  'FastAPI': null,
-  'Airflow': {
-    'Task Execution': ['Celery Executor', 'Concurrency/Worker'],
-    'Operators': ['VirtualEnvOperator']
-  },
-  'Kibana': {
-    'Visualization': ['Dashboard']
-  },
-  'Prometheus': {
-    'Query': ['PromQL'],
-    'Alerting': ['Alertmanager']
-  },
-  'Grafana': {
-    'Visualization': ['Dashboard Template'],
-    'Alerting': ['Alert Rules']
-  },
-  'Kafka': {
-    'Integration': ['Kafka Connect']
-  },
-  'MariaDB': null,
-  'Postgres': null,
-  'Redis': null,
-  'ElasticSearch': null,
-  'GitLab': {
-    'CI/CD': ['GitLab CI', 'GitLab Runner']
-  },
-  'Docker': {
-    'Configuration': ['Dockerfile', 'Docker Compose']
-  },
-  'Kubernetes': {
-    'CLI': ['kubectl'],
-    'Resources': ['api-resource']
-  },
-  'Helm': {
-    'Templating': ['Helm Template', 'Helm Hooks']
-  },
-  'Notion': null,
-  'Oracle Cloud Infrastructure': {
-    'Compute': ['Instances'],
-    'Storage': ['Block Storage(Block Volume, Boot Volume)', 'File Storage'],
-    'Networking': ['Virtual cloud networks', 'Load balancers', 'DNS management(Public zones)', 'IP management(Reserved public IPs)', 'Network Command Center(Network Path Analyzer)'],
-    'Developer Services': ['Containers & Artifacts'],
-    'Observability & Management': ['Logging']
-  },
-  'Claude': {
-    'Core Features': ['Agent Skills', 'Slash Command', 'Hooks'],
-    'Advanced': ['Sub Agent', 'Model Context Protocol'],
-    'Extensions': ['Plugins', 'Checkpoint']
-  }
-};
-
-// 2단계 구조 렌더링 함수
-function renderSkillDetails(details) {
-  if (!details || typeof details !== 'object') return '';
-
-  let html = '';
-  for (const [category, items] of Object.entries(details)) {
-    html += `
-      <li class="skill-category" data-expanded="false">
-        <span class="category-toggle">▸</span>
-        <span class="category-name">${category}</span>
-        <ul class="skill-items hidden">
-          ${items.map(item => `<li class="skill-item">${item}</li>`).join('')}
-        </ul>
-      </li>
-    `;
-  }
-  return html;
-}
-
-// 카테고리 토글 이벤트 핸들러
-function setupCategoryToggle() {
-  document.querySelectorAll('.skill-category').forEach(cat => {
-    cat.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isExpanded = cat.dataset.expanded === 'true';
-      const toggle = cat.querySelector('.category-toggle');
-      const items = cat.querySelector('.skill-items');
-
-      if (isExpanded) {
-        cat.dataset.expanded = 'false';
-        toggle.textContent = '▸';
-        items.classList.add('hidden');
-      } else {
-        cat.dataset.expanded = 'true';
-        toggle.textContent = '▾';
-        items.classList.remove('hidden');
-      }
-    });
-  });
-}
-
-// 스킬 아이템 클릭 이벤트
-document.querySelectorAll('#skills .stack-list .stack-item').forEach(item => {
-  // 상세 정보 키는 아이콘 alt (표시 이름과 다를 수 있음, 예: OCI)
-  const skillName = item.querySelector('img').alt;
-  if (!skillDetails[skillName]) item.classList.add('no-detail');
-
-  item.addEventListener('click', () => {
-    const details = skillDetails[skillName];
-
-    if (!details) return;
-
-    // active 상태 토글
-    const wasActive = item.classList.contains('active');
-    document.querySelectorAll('.stack-item').forEach(i => i.classList.remove('active'));
-
-    const detailSection = document.getElementById('skills-detail');
-    if (wasActive) {
-      detailSection.classList.add('hidden');
-      return;
-    }
-
-    item.classList.add('active');
-
-    // 터미널에 내용 표시
-    document.getElementById('terminal-title').textContent = `${skillName} - details`;
-
-    const outputEl = document.getElementById('skill-details');
-    outputEl.innerHTML = renderSkillDetails(details);
-
-    // 토글 이벤트 설정
-    setupCategoryToggle();
-
-    detailSection.classList.remove('hidden');
-  });
-});
-
 // 영어 번역 테이블 (한국어는 HTML 원본을 그대로 사용)
 const translations = {
   en: {
@@ -163,17 +7,8 @@ const translations = {
     `,
 
     'common.detail': 'Details',
-
-    'skills.title': 'Skills',
-    'skills.cat.ai': 'AI',
-    'skills.cat.lang': 'Language',
-    'skills.cat.backend': 'Backend',
-    'skills.cat.data': 'Data',
-    'skills.cat.monitoring': 'Monitoring',
-    'skills.cat.db': 'Database',
-    'skills.cat.devops': 'DevOps',
-    'skills.cat.cloud': 'Cloud',
-    'skills.cat.collab': 'Collaboration',
+    'settings.language': 'Language',
+    'settings.sections': 'Show sections',
 
     'military.title': 'Military Service',
     'military.personnel': 'Industrial Technical Personnel (Active Duty)',
@@ -193,6 +28,7 @@ const translations = {
 
     'experience.title': 'Experience',
     'experience.roleLabel': 'Role :',
+    'experience.techLabel': 'Tech :',
     'experience.wemeet.name': 'Wemeet Mobility',
     'experience.wemeet.employment': 'Employment : Probation',
     'experience.wemeet.department': 'Department : R&D Division - Roouty Team',
@@ -273,10 +109,9 @@ renderDates();
 
 // 언어 토글 (KR / EN)
 (function() {
-  const toggle = document.getElementById('lang-toggle');
+  const select = document.getElementById('lang-select');
   const nameKr = document.getElementById('name-kr');
   const nameEn = document.getElementById('name-en');
-  const options = toggle.querySelectorAll('.lang-option');
   let currentLang = 'kr';
 
   // 원본(KR) innerHTML 캐시 (복원용)
@@ -294,9 +129,9 @@ renderDates();
       const text = translations.en[key];
       if (text === undefined) return;
 
-      // 내부의 .role 요소는 보존
-      const role = el.querySelector('.role');
-      el.innerHTML = text + (role ? ' ' + role.outerHTML : '');
+      // 내부의 .role, .tech 태그는 보존
+      const tags = [...el.querySelectorAll('.role, .tech')].map(t => t.outerHTML).join(' ');
+      el.innerHTML = text + (tags ? ' ' + tags : '');
     });
   }
 
@@ -304,17 +139,40 @@ renderDates();
     currentLang = lang;
     nameKr.classList.toggle('hidden', lang === 'en');
     nameEn.classList.toggle('hidden', lang === 'kr');
-    options[0].classList.toggle('active', lang === 'kr');
-    options[1].classList.toggle('active', lang === 'en');
+    select.value = lang;
     applyLang(lang);
     document.documentElement.lang = lang === 'kr' ? 'ko' : 'en';
     try { localStorage.setItem('lang', lang); } catch (e) {}
   }
 
-  toggle.addEventListener('click', () => setLang(currentLang === 'kr' ? 'en' : 'kr'));
+  select.addEventListener('change', () => setLang(select.value));
 
   // 저장된 언어 복원
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   if (saved === 'en') setLang('en');
+})();
+
+// 설정: 섹션 표시 / 숨김 (체크박스, 선택값은 localStorage에 저장)
+(function() {
+  const boxes = document.querySelectorAll('.settings input[type="checkbox"][data-target]');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('sections') || '{}'); } catch (e) {}
+
+  function apply(box) {
+    const section = document.getElementById(box.dataset.target);
+    if (section) section.classList.toggle('hidden', !box.checked);
+  }
+
+  boxes.forEach(box => {
+    // 저장된 값이 없으면 HTML의 checked 속성이 기본값
+    if (box.dataset.target in saved) box.checked = saved[box.dataset.target];
+    apply(box);
+
+    box.addEventListener('change', () => {
+      apply(box);
+      saved[box.dataset.target] = box.checked;
+      try { localStorage.setItem('sections', JSON.stringify(saved)); } catch (e) {}
+    });
+  });
 })();

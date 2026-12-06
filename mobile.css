@@ -29,7 +29,8 @@
     font-size: 1.1rem;
     margin-bottom: .6rem;
   }
-  section {
+  section,
+  details.section {
     margin-bottom: 1.4rem;
   }
 
@@ -57,83 +58,29 @@
   }
 
   /* 5. details / summary ------------------------------------------ */
-  details {
+  .career-projects details {
     padding-left: .65rem;
   }
-  details summary {
+  .career-projects details summary {
     font-size: 13.5px;
     flex-wrap: wrap;
     gap: .3rem;
     padding: .35rem 0;
   }
-  details summary time {
+  .career-projects details summary time {
     font-size: .7rem;
     margin-left: 0;
     width: 100%;
     order: 3;
   }
-  details .role {
+  .career-projects details .role,
+  .career-projects details .tech {
     font-size: .65rem;
     padding: .05rem .4rem;
   }
-  details p {
+  .career-projects details p {
     font-size: 13px;
     line-height: 1.65;
-  }
-
-  /* 6. 카테고리 탭 ------------------------------------------------- */
-  .category-nav {
-    gap: .4rem;
-    margin: .8rem 0;
-  }
-  .category-btn {
-    font-size: .7rem;
-    padding: .25rem .45rem;
-  }
-
-  /* 7. 스택 리스트 ------------------------------------------------- */
-  .stack-list {
-    gap: .6rem .8rem;
-  }
-  .stack-list li {
-    font-size: .75rem;
-  }
-  .stack-list img {
-    width: 18px;
-    height: 18px;
-  }
-
-  /* 8. 터미널 ------------------------------------------------------ */
-  .terminal {
-    margin-top: 1rem;
-    font-size: .75rem;
-  }
-  .terminal-header {
-    padding: .4rem .6rem;
-  }
-  .terminal-dot {
-    width: 10px;
-    height: 10px;
-  }
-  .terminal-title {
-    font-size: .65rem;
-  }
-  .terminal-body {
-    padding: .75rem;
-    min-height: 60px;
-  }
-  .terminal-output li {
-    padding-left: .5rem;
-    font-size: .72rem;
-  }
-
-  /* 9. 스킬 상세 토글 --------------------------------------------- */
-  .skill-items {
-    padding-left: 1rem;
-  }
-  .skill-item {
-    font-size: .72rem;
-    padding-left: .5rem;
   }
 
   /* 10. 소개 텍스트 ------------------------------------------------ */

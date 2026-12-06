@@ -19,13 +19,7 @@
 <body>
     <main>
         <header>
-        <div class="header-row">
             <h1><span id="name-kr">박정원</span><span id="name-en" class="hidden">Jungwon Park</span></h1>
-            <button id="lang-toggle" class="lang-toggle" aria-label="언어 전환">
-                <span class="lang-option active">KR</span>
-                <span class="lang-option">EN</span>
-            </button>
-        </div>
         <nav class="social">
             <a href="https://github.com/PJW2004">GitHub</a>
             <a href="https://www.linkedin.com/in/jungwon-park-36a11a269/">LinkedIn</a>
@@ -36,101 +30,35 @@
         </nav>
         </header>
 
+        <div class="content">
+        <aside class="settings" aria-label="settings">
+            <div class="settings-box">
+                <div class="settings-row">
+                    <label for="lang-select" data-i18n="settings.language">언어</label>
+                    <span class="settings-sep">:</span>
+                    <select id="lang-select">
+                        <option value="kr">KR</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <span class="settings-title" data-i18n="settings.sections">표시 항목</span>
+                    <label><input type="checkbox" data-target="military"> <span data-i18n="military.title">병역</span></label>
+                    <label><input type="checkbox" data-target="education" checked> <span data-i18n="education.title">학력</span></label>
+                    <label><input type="checkbox" data-target="experience" checked> <span data-i18n="experience.title">경력</span></label>
+                    <label><input type="checkbox" data-target="cert" checked> <span data-i18n="cert.title">자격증</span></label>
+                    <label><input type="checkbox" data-target="competition"> <span data-i18n="competition.title">대회</span></label>
+                    <label><input type="checkbox" data-target="external"> <span data-i18n="external.title">외부 프로젝트 / 활동</span></label>
+                    <label><input type="checkbox" data-target="personal"> <span data-i18n="personal.title">개인 프로젝트</span></label>
+                </div>
+            </div>
+        </aside>
+
         <section id="intro">
             <h3 data-i18n="intro.title">자기소개</h3>
             <p data-i18n="intro.summary">
                 위밋모빌리티에서 Software Engineer 로 일하고 있습니다. 여러 화주와 운송사 사이에서 물류를 계획하고 조율하는 4PL 분야에서, 어떤 화물을 어떤 차량에 실어 어떤 경로로 보낼지 계산하는 시스템을 설계합니다.
             </p>
-        </section>
-
-        <section id="skills">
-            <h3 data-i18n="skills.title">기술 역량</h3>
-
-            <!-- 카테고리 탭 -->
-            <nav class="category-nav" id="skillNav">
-                <!-- <button class="category-btn active" data-target="all">전체</button> -->
-                <button class="category-btn" data-target="assistant" data-i18n="skills.cat.ai">인공지능</button>
-                <button class="category-btn" data-target="lang" data-i18n="skills.cat.lang">언어</button>
-                <button class="category-btn" data-target="backend" data-i18n="skills.cat.backend">백엔드</button>
-                <button class="category-btn" data-target="data" data-i18n="skills.cat.data">데이터</button>
-                <button class="category-btn" data-target="monitoring" data-i18n="skills.cat.monitoring">모니터링</button>
-                <button class="category-btn" data-target="db" data-i18n="skills.cat.db">데이터베이스</button>
-                <button class="category-btn" data-target="devops" data-i18n="skills.cat.devops">데브옵스</button>
-                <button class="category-btn" data-target="cloud" data-i18n="skills.cat.cloud">클라우드</button>
-                <button class="category-btn" data-target="collab" data-i18n="skills.cat.collab">협업툴</button>
-            </nav>
-
-            <!-- 인공지능 -->
-            <ul class="stack-list" id="assistant">
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/claude" alt="Claude"><span>Claude</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/google" alt="Gemini"><span>Gemini</span></li>
-            </ul>
-
-            <!-- 언어 -->
-            <ul class="stack-list hidden" id="lang">
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/go" alt="Go"><span>Go</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/python" alt="Python"><span>Python</span></li>
-            </ul>
-
-            <!-- 백엔드 -->
-            <ul class="stack-list hidden" id="backend">
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/fastapi" alt="FastAPI"><span>FastAPI</span></li>
-            </ul>
-
-            <!-- 데이터 -->
-            <ul class="stack-list hidden" id="data">
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/apacheairflow" alt="Airflow"><span>Airflow</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/apachekafka" alt="Kafka"><span>Kafka</span></li>
-                <!-- <li class="stack-item"><img src="https://cdn.simpleicons.org/sqlite" alt="VectorDB"><span>VectorDB</span></li> -->
-            </ul>
-
-            <!-- 모니터링 -->
-            <ul class="stack-list hidden" id="monitoring">
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/prometheus" alt="Prometheus"><span>Prometheus</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/grafana" alt="Grafana"><span>Grafana</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/kibana" alt="Kibana"><span>Kibana</span></li>
-            </ul>
-
-            <!-- 데이터베이스 -->
-            <ul class="stack-list hidden" id="db">
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/mariadb" alt="MariaDB"><span>MariaDB</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/postgresql" alt="Postgres"><span>Postgres</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/redis" alt="Redis"><span>Redis</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/elasticsearch" alt="ElasticSearch"><span>ElasticSearch</span></li>
-            </ul>
-
-            <!-- 데브옵스 -->
-            <ul class="stack-list hidden" id="devops">
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/gitlab" alt="GitLab"><span>GitLab</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/github" alt="GitHub"><span>GitHub</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/docker" alt="Docker"><span>Docker</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/kubernetes" alt="Kubernetes"><span>Kubernetes</span></li>
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/helm" alt="Helm"><span>Helm</span></li>
-            </ul>
-
-            <!-- 클라우드 -->
-            <ul class="stack-list hidden" id="cloud">
-                <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle Cloud Infrastructure"><span>OCI(Oracle Cloud Infrastructure)</span></li>
-                <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="Amazon Web Services"><span>AWS(Amazon Web Services)</span></li>
-            </ul>
-
-            <!-- 협업툴 -->
-            <ul class="stack-list hidden" id="collab">
-                <li class="stack-item"><img src="https://cdn.simpleicons.org/notion" alt="Notion"><span>Notion</span></li>
-            </ul>
-
-            <!-- 스킬 상세 터미널 -->
-            <div id="skills-detail" class="terminal hidden">
-                <div class="terminal-header">
-                    <span class="terminal-dot red"></span>
-                    <span class="terminal-dot yellow"></span>
-                    <span class="terminal-dot green"></span>
-                    <span class="terminal-title" id="terminal-title">skill-detail</span>
-                </div>
-                <div class="terminal-body">
-                    <ul class="terminal-output" id="skill-details"></ul>
-                </div>
-            </div>
         </section>
 
         <!-- <section id="algorithm">
@@ -140,8 +68,8 @@
             </a>
         </section> -->
 
-        <section>
-            <h3 data-i18n="military.title">병역</h3>
+        <details class="section hidden" id="military">
+            <summary><h3 data-i18n="military.title">병역</h3></summary>
             <div class="career-block">
                 <p class="career-header">
                     <span class="title" data-i18n="military.personnel">산업기능요원</span>
@@ -150,10 +78,10 @@
                 <p data-i18n="military.type">역종 : 현역</p>
                 <p data-i18n="military.industry">업종 : 정보처리</p>
             </div>
-        </section>
+        </details>
 
-        <section>
-            <h3 data-i18n="education.title">학력</h3>
+        <details class="section" id="education">
+            <summary><h3 data-i18n="education.title">학력</h3></summary>
             <div class="career-block">
                 <p class="career-header">
                     <span class="title" data-i18n="education.knou.name">방송통신대학교</span>
@@ -173,10 +101,10 @@
                 <p data-i18n="education.hanbom.status">상태 : 졸업</p>
                 <p data-i18n="education.hanbom.major">전공 : 빅데이터 정보</p>
             </div>
-        </section>
+        </details>
 
-        <section>
-            <h3 data-i18n="experience.title">경력</h3>
+        <details class="section" id="experience">
+            <summary><h3 data-i18n="experience.title">경력</h3></summary>
             <div class="career-block">
                 <p class="career-header">
                     <span class="title" data-i18n="experience.wemeet.name">위밋모빌리티</span>
@@ -193,6 +121,8 @@
                             <time data-start="2026.06" data-end=""></time>
                         </summary>
                         <p class="role-line" data-i18n="experience.roleLabel">구분 : <span class="role">Backend</span></p>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">Python 3.13</span></p>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">Python 3.8</span></p>
                         <p data-i18n="experience.lubentis.p1.desc">
                             코어 엔진 설계 부터 개발을 담당합니다.
                         </p>
@@ -241,6 +171,7 @@
                             <time data-start="2025.02" data-end="2025.07"></time>
                         </summary>
                         <p class="role-line" data-i18n="experience.roleLabel">구분 : <span class="role">Backend</span></p>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">Python 3.8</span> <span class="tech">Airflow</span> <span class="tech">Celery</span></p>
                         <p data-i18n="experience.lubentis.p2.desc">
                             기존 ETL의 직렬 처리 한계, 수동 장애 대응, 보안 이슈를 해소하기 위해 워크플로우 오케스트레이션 도구로의 전환을 주도하였습니다.
                             도구 비교 분석부터 실측 기반의 성능 튜닝, 분산 처리 구조 설계, 보안 강화까지 전 과정을 담당하였습니다.
@@ -254,6 +185,7 @@
                             <time data-start="2024.06" data-end="2026.02"></time>
                         </summary>
                         <p class="role-line" data-i18n="experience.roleLabel">구분 : <span class="role">DevOps</span></p>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">OCI</span></p>
                         <p data-i18n="experience.lubentis.p3.desc">
                             기존 클라우드 플랫폼의 리전 제한 및 운영 제약을 해소하기 위해 신규 클라우드 플랫폼으로의 마이그레이션을 주도하였습니다.
                             서울 및 싱가포르 2개 리전에 걸쳐 서버 27대, 서브넷 11개 규모의 멀티리전 인프라를 직접 설계 및 구축하였으며,
@@ -268,6 +200,7 @@
                             <time data-start="2024.06" data-end="2025.02"></time>
                         </summary>
                         <p class="role-line" data-i18n="experience.roleLabel">구분 : <span class="role">DevOps</span></p>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">GitLab CI</span> <span class="tech">Docker</span> <span class="tech">Kubernetes</span> <span class="tech">Helm</span> <span class="tech">Prometheus</span> <span class="tech">Grafana</span></p>
                         <p data-i18n="experience.lubentis.p4.desc">
                             기존 상용 배포 플랫폼의 구조적 병목 및 라이선스 비용 문제를 해소하기 위해 자체 IDP 개발 프로젝트에 참여하였습니다.
                             클러스터 리소스 상태를 IDP 내에서 직접 조회할 수 있는 모니터링 기능과,
@@ -281,6 +214,7 @@
                             <time data-start="2023.12" data-end="2025.02"></time>
                         </summary>
                         <p class="role-line" data-i18n="experience.roleLabel">구분 : <span class="role">Infra</span></p>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">Linux</span> <span class="tech">NVIDIA Driver</span> <span class="tech">Docker</span></p>
                         <p data-i18n="experience.lubentis.p5.desc">
                             AI 모델 학습용 GPU 서버 환경에서 반복되는 드라이버 충돌과 커널 호환성 이슈로 서버 접근 불가 및 GPU 사용 불가 상황이 지속되는 문제를 해결하기 위해 체계적인 진단 및 조치 절차를 수립하였습니다.
                             NVIDIA 드라이버 버전 충돌을 커널 모듈 단위로 진단하고 재설치하여 Docker GPU 사용까지 복구하였으며, 커널 업데이트 이후 인식되지 않던 Realtek NIC 드라이버 소스를 커널 버전에 맞게 재빌드하여 네트워크를 복구하였습니다.
@@ -293,6 +227,7 @@
                             <time data-start="2023.01" data-end="2023.06"></time>
                         </summary>
                         <p class="role-line" data-i18n="experience.roleLabel">구분 : <span class="role">MLOps</span></p>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">Python</span> <span class="tech">Git</span></p>
                         <p data-i18n="experience.lubentis.p6.desc">
                             자체 MLOps 플랫폼(AiFlow)의 핵심 컴포넌트 두 가지를 담당하였습니다.
                             수요예측 UI에서 사용자가 선택한 설정을 JSON으로 받아 실행 가능한 Python 코드로 자동 생성하는 엔진을 신규 설계 및 구현하여, 모델 변경 시마다 개발자가 수작업으로 작성하던 부담을 해소하였습니다.
@@ -311,10 +246,10 @@
                 <p data-i18n="experience.takeSolution.employment">고용형태 : 현장실습생</p>
                 <p data-i18n="experience.takeSolution.department">담당부서 : 물류사업부 - 빅데이터팀</p>
             </div>
-        </section>
+        </details>
 
-        <section id="cert">
-            <h3 data-i18n="cert.title">자격증</h3>
+        <details class="section" id="cert">
+            <summary><h3 data-i18n="cert.title">자격증</h3></summary>
             <div class="career-block">
                 <p class="career-header">
                     <span class="title"><a href="https://www.credly.com/badges/e5ac7b40-bdad-42fb-ba6a-3ace4a4a7b4e/public_url">AWS Certified Cloud Practitioner</a></span>
@@ -352,10 +287,10 @@
                 <p data-i18n="cert.computing.level">등급 : 3급</p>
                 <p data-i18n="cert.computing.issuer">발급처 : 대한상공회의소</p>
             </div>
-        </section>
+        </details>
 
-        <section>
-            <h3 data-i18n="competition.title">대회</h3>
+        <details class="section hidden" id="competition">
+            <summary><h3 data-i18n="competition.title">대회</h3></summary>
             <div class="career-block">
                 <p class="career-header">
                     <span class="title" data-i18n="competition.regional.name">지방 기능경기대회 클라우드컴퓨팅</span>
@@ -368,6 +303,7 @@
                             <span class="title" data-i18n="common.detail">상세 설명</span>
                             <time data-start="2021.04" data-end="2021.04"></time>
                         </summary>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">AWS</span></p>
                         <p data-i18n="competition.regional.desc">
                             AWS 의 서비스 (Network, Compute, Storage, Database, ...) 를 활용하여 주어진 과제를 해결 하였습니다.<br>
                             전국대회에서 실력자들을 만나 자극을 받았고, 더 열심히 할 동기를 얻었습니다.
@@ -375,10 +311,10 @@
                     </details>
                 </div>
             </div>
-        </section>
+        </details>
 
-        <section>
-            <h3 data-i18n="external.title">외부 프로젝트 / 활동</h3>
+        <details class="section hidden" id="external">
+            <summary><h3 data-i18n="external.title">외부 프로젝트 / 활동</h3></summary>
             <div class="career-block">
                 <p class="career-header">
                     <span class="title" data-i18n="external.nvidia.name">NVIDIA DLI Cohort 2기</span>
@@ -391,6 +327,7 @@
                             <span class="title" data-i18n="common.detail">상세 설명</span>
                             <time data-start="2025.07" data-end="2025.08"></time>
                         </summary>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">RAG</span> <span class="tech">LLM</span> <span class="tech">Prompt Engineering</span></p>
                         <p data-i18n="external.nvidia.desc">
                             RAG 파이프라인 설계 및 최적화, 프롬프트 엔지니어링을 활용한 LLM 애플리케이션 구축에 대한 실습 경험을 확보하였습니다.
                         </p>
@@ -437,10 +374,10 @@
                     </details>
                 </div>
             </div>
-        </section>
+        </details>
 
-        <section>
-            <h3 data-i18n="personal.title">개인 프로젝트</h3>
+        <details class="section hidden" id="personal">
+            <summary><h3 data-i18n="personal.title">개인 프로젝트</h3></summary>
             <div class="career-block">
                 <p class="career-header">
                     <span class="title" data-i18n="personal.mooncraft.name"><a href="https://hamlet-dev.com">MoonCraft</a></span>
@@ -452,6 +389,7 @@
                             <span class="title" data-i18n="common.detail">상세 설명</span>
                             <time data-start="2026.04" data-end="2026.04"></time>
                         </summary>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">Django</span> <span class="tech">WebSocket</span> <span class="tech">Three.js</span> <span class="tech">Gemini</span> <span class="tech">pgvector</span> <span class="tech">Terraform</span> <span class="tech">Ansible</span> <span class="tech">GitHub Actions</span></p>
                         <p data-i18n="personal.mooncraft.desc">
                             AI NPC(Miku)가 포함된 Minecraft 스타일 3D 샌드박스 게임입니다.<br>
                             Django Channels + WebSocket 기반 실시간 멀티플레이, Three.js + @pixiv/three-vrm 으로 3D 렌더링, Gemini 2.0 Flash Function Calling 과 pgvector RAG 기반 컨텍스트 대화, RunPod GPU 에서 GPT-SoVITS/RVC TTS 서빙을 구현하였습니다.<br>
@@ -471,6 +409,7 @@
                             <span class="title" data-i18n="common.detail">상세 설명</span>
                             <time data-start="2026.03" data-end="2026.03"></time>
                         </summary>
+                        <p class="role-line" data-i18n="experience.techLabel">기술 : <span class="tech">Claude Code</span></p>
                         <p data-i18n="personal.military.desc">
                             병무청 병역일터 API와 잡코리아/사람인을 연동하여,
                             병역특례 지정업체를 검색하고 해당 업체의 실제 채용공고까지 한 번에 확인할 수 있는 Claude Plugin입니다.
@@ -478,7 +417,8 @@
                     </details>
                 </div>
             </div>
-        </section>
+        </details>
+        </div>
     </main>
     <script src="script.js"></script>
 </body>
