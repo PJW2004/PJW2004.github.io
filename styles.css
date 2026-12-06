@@ -16,6 +16,10 @@ body{
   color:var(--text);
   background:#fff;
   padding:0 1rem;
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
 }
 
 /* 2. 레이아웃 ---------------------------------------------------------- */
@@ -183,18 +187,34 @@ details.section > summary h3{
 }
 details.section[open] > summary{margin-bottom:.8rem;}
 
-/* 설정 패널 (자기소개 등 본문 오른쪽) -------------------------------- */
-.content{position:relative;}
-.settings{
-  position:absolute;
-  top:0;
-  bottom:0;
-  left:100%;
-  margin-left:1.5rem;
+/* 설정 (헤더 우측 상단 아이콘 + 팝업) -------------------------------- */
+.header-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
 }
+.settings{position:relative;flex-shrink:0;}
+.settings-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  margin-top:.35rem;
+  color:var(--muted);
+  background:none;
+  border:1px solid #d0d0d0;
+  border-radius:6px;
+  cursor:pointer;
+  transition:background .18s,color .18s;
+}
+.settings-btn:hover,
+.settings-btn[aria-expanded="true"]{background:#f0f0f0;color:var(--text);}
 .settings-box{
-  position:sticky;
-  top:1rem;
+  position:absolute;
+  top:calc(100% + .4rem);
+  right:0;
+  z-index:10;
   display:flex;
   flex-direction:column;
   align-items:flex-start;
@@ -202,10 +222,12 @@ details.section[open] > summary{margin-bottom:.8rem;}
   padding:.7rem .9rem;
   font-size:.85rem;
   white-space:nowrap;
-  background:#fafafa;
-  border:1px solid #e8e8e8;
+  background:#fff;
+  border:1px solid #d0d0d0;
   border-radius:8px;
+  box-shadow:0 4px 14px rgba(0,0,0,.1);
 }
+.settings-box[hidden]{display:none;}
 .settings-row{display:flex;align-items:center;gap:.4rem;}
 .settings-row label{font-weight:600;}
 .settings-group{display:flex;flex-direction:column;gap:.25rem;}
@@ -219,9 +241,4 @@ details.section[open] > summary{margin-bottom:.8rem;}
   border-radius:4px;
   background:#fff;
   cursor:pointer;
-}
-/* 오른쪽 여백이 부족한 화면에서는 본문 위, 오른쪽 정렬 */
-@media (max-width:1100px){
-  .settings{position:static;margin:0 0 1rem;display:flex;justify-content:flex-end;}
-  .settings-box{position:static;}
 }

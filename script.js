@@ -176,3 +176,22 @@ renderDates();
     });
   });
 })();
+
+// 설정 팝업 열기/닫기 (바깥 클릭, Esc 로 닫기)
+(function() {
+  const btn = document.getElementById('settings-btn');
+  const panel = document.getElementById('settings-panel');
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  }
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    setOpen(panel.hidden);
+  });
+  panel.addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+})();
