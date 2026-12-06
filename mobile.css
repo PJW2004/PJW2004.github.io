@@ -39,13 +39,18 @@
     padding: .75rem .85rem;
     margin-bottom: .6rem;
   }
+  /* 제목은 왼쪽, 날짜는 오른쪽 (자리가 모자라면 날짜가 아래줄 오른쪽으로) */
   .career-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .15rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .5rem;
+  }
+  .career-header .title {
+    flex: 1 1 10rem;
+    min-width: 0;
   }
   .career-header time {
-    margin-left: 0;
+    margin-left: auto;
     font-size: .75rem;
   }
   .career-header a {
@@ -67,11 +72,13 @@
     gap: .3rem;
     padding: .35rem 0;
   }
+  .career-projects details summary .title {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
   .career-projects details summary time {
     font-size: .7rem;
-    margin-left: 0;
-    width: 100%;
-    order: 3;
+    margin-left: auto;
   }
   .career-projects details .role,
   .career-projects details .tech {
