@@ -213,6 +213,7 @@ const translations = {
     'military.type': 'Military service : Active Duty',
     'military.industry': 'Industry : Information Processing',
     'military.enlistDate': 'Enlistment Date : 2024-02-06',
+    'military.endDate': 'Service Completion Date : 2026-12-07',
 
     'education.title': 'Education',
     'education.knou.name': 'Korea National Open University',
@@ -348,7 +349,7 @@ const translations = {
 // 병역 남은일자 및 잔여일자 계산
 (function() {
   const startDate = new Date('2024-02-06'); // 편입일자
-  const endDate = new Date('2026-12-05');   // 만료일자
+  const endDate = new Date('2026-12-07');   // 복무만료일자
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
