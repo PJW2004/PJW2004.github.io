@@ -34,22 +34,25 @@ const translations = {
     'experience.wemeet.department': 'Department : R&D Division - Roouty Team',
     'experience.wemeet.role': 'Role : Software Engineer, Infra',
     'experience.wemeet.domain': 'Domain : TMS',
+    'experience.wemeet.p1.summary': 'Participation in Integrated Solution Development Project',
+    'experience.wemeet.p2.summary': 'In-house Server Management',
+    'experience.wemeet.p1.desc': 'Responsible for the design and development of the core engine.',
     'experience.lubentis.name': 'Lubentis',
     'experience.lubentis.domain': 'Domain : WMS',
     'experience.lubentis.employment': 'Employment : Full-time',
     'experience.lubentis.department': 'Department : Logistics Division - AI Team',
     'experience.lubentis.role': 'Role : Software Engineer, Infra',
-    'experience.lubentis.p1.summary': 'In-house External Integration Platform (ETL) Design & Development',
+    'experience.lubentis.p1.summary': 'Leading In-house ETL Platform Development Project',
     'experience.lubentis.p1.desc': 'Designed and developed an in-house ETL platform to standardize external system integrations that were being repeatedly implemented per project. Built a common pipeline structure and template engine, completing integrations with 10 external systems and reducing initial project setup time by approximately 50%. Structural limitations identified during operation directly led to the subsequent migration project.',
-    'experience.lubentis.p2.summary': 'In-house ETL Platform Migration & Enhancement',
+    'experience.lubentis.p2.summary': 'Leading In-house ETL Platform Migration Project',
     'experience.lubentis.p2.desc': "Led the migration to a workflow orchestration tool to resolve the existing ETL's sequential processing limitations, manual incident response, and security issues. Managed the entire process from tool comparison analysis, benchmark-based performance tuning, distributed processing architecture design, to security hardening. Improved processing from sequential to 10+ parallel executions, configured 186 workflows across 3 clients, and deployed 53 into production.",
-    'experience.lubentis.p3.summary': 'Multi-Region Infrastructure Migration & Operations',
+    'experience.lubentis.p3.summary': 'Participation in In-house Cloud Server Migration Project',
     'experience.lubentis.p3.desc': 'Led the migration to a new cloud platform to resolve region limitations and operational constraints. Designed and built multi-region infrastructure spanning 2 regions (Seoul & Singapore) with 27 servers and 11 subnets, enabling overseas client support. Diagnosed and resolved 14 operational issues over 7 months to maintain service stability, ultimately serving 5 clients reliably.',
-    'experience.lubentis.p4.summary': 'Internal Developer Platform (IDP) Development',
+    'experience.lubentis.p4.summary': 'Participation in In-house IDP Platform Development Project',
     'experience.lubentis.p4.desc': 'Participated in developing an in-house IDP to resolve structural bottlenecks and licensing costs of the existing commercial deployment platform. Developed cluster resource monitoring within the IDP and web UI-based file storage management features. The platform achieved 83% deployment automation, handling 900 deployments per month across 4 clients for over a year.',
-    'experience.lubentis.p5.summary': 'Internal GPU Server Management',
+    'experience.lubentis.p5.summary': 'In-house On-premises Server Management',
     'experience.lubentis.p5.desc': 'Established systematic diagnostic and response procedures to resolve persistent server access and GPU availability failures in the AI model training environment, caused by recurring driver conflicts and kernel compatibility issues. Diagnosed NVIDIA driver version conflicts at the kernel module level and performed reinstallations to restore Docker GPU usage, and rebuilt the Realtek NIC driver source to match the kernel version, recovering network connectivity that had broken after a kernel update. Standardized per-issue response procedures through Netplan configuration, GRUB parameter tuning, and kernel package dependency cleanup, and authored 5 troubleshooting manuals so that the same procedures could be followed by the team even in the absence of the responsible engineer.',
-    'experience.lubentis.p6.summary': 'In-house MLOps Platform Development',
+    'experience.lubentis.p6.summary': 'Participation in Commercial MLOps Platform Development Project',
     'experience.lubentis.p6.desc': 'Took ownership of two core components of the in-house MLOps platform (AiFlow). Newly designed and implemented an engine that receives user-selected settings from the demand forecasting UI as JSON and automatically generates executable Python code, eliminating the manual authoring burden that developers had to shoulder every time a model was changed. Also redesigned the internal Git hosting server, handed over from the previous engineer, on a RESTful basis, strengthening the foundation for managing model sources in an internal Git repository and deploying them to containers without relying on external GitHub. Secured extensibility through a snippet template-based structure, enabling new preprocessing steps and models to be added without modifying the engine code.',
     'experience.takeSolution.name': 'Take Solution',
     'experience.takeSolution.employment': 'Employment : Intern',
@@ -106,6 +109,32 @@ function renderDates() {
   });
 }
 renderDates();
+
+// 날짜 정렬: 박스(.career-block)와 프로젝트 토글(details)을 시작일 최신순으로 정렬
+// 시작일이 같으면 종료일이 늦은 순(진행 중 = 종료일 없음은 가장 위). 새 블록을 아무 데나 추가해도 된다.
+function sortByDate() {
+  const pad = d => {
+    const [y = '0000', m = '00', day = '00'] = d.split('.');
+    return `${y}.${m}.${day}`;
+  };
+  const key = el => {
+    const t = el.querySelector('time[data-start]');
+    if (!t) return ['', ''];
+    const end = 'end' in t.dataset ? (t.dataset.end ? pad(t.dataset.end) : '9999.99.99') : pad(t.dataset.start);
+    return [pad(t.dataset.start), end];
+  };
+  const sortChildren = (parent, selector) => {
+    const items = [...parent.children].filter(c => c.matches(selector));
+    if (items.length < 2) return;
+    items
+      .map((el, i) => ({ el, i, k: key(el) }))
+      .sort((a, b) => b.k[0].localeCompare(a.k[0]) || b.k[1].localeCompare(a.k[1]) || a.i - b.i)
+      .forEach(({ el }) => parent.appendChild(el));
+  };
+  document.querySelectorAll('details.section').forEach(s => sortChildren(s, '.career-block'));
+  document.querySelectorAll('.career-projects').forEach(p => sortChildren(p, 'details'));
+}
+sortByDate();
 
 // 언어 토글 (KR / EN)
 (function() {
