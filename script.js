@@ -45,7 +45,6 @@ const skillDetails = {
   'Kafka': {
     'Integration': ['Kafka Connect']
   },
-  'VectorDB': null,
   'MariaDB': null,
   'Postgres': null,
   'Redis': null,
@@ -63,7 +62,6 @@ const skillDetails = {
   'Helm': {
     'Templating': ['Helm Template', 'Helm Hooks']
   },
-  'Flow': null,
   'Notion': null,
   'Oracle Cloud Infrastructure': {
     'Compute': ['Instances'],
@@ -122,8 +120,11 @@ function setupCategoryToggle() {
 
 // 스킬 아이템 클릭 이벤트
 document.querySelectorAll('#skills .stack-list .stack-item').forEach(item => {
+  // 상세 정보 키는 아이콘 alt (표시 이름과 다를 수 있음, 예: OCI)
+  const skillName = item.querySelector('img').alt;
+  if (!skillDetails[skillName]) item.classList.add('no-detail');
+
   item.addEventListener('click', () => {
-    const skillName = item.querySelector('span').textContent;
     const details = skillDetails[skillName];
 
     if (!details) return;
@@ -158,44 +159,10 @@ const translations = {
   en: {
     'intro.title': 'About Me',
     'intro.summary': `
-      Currently serving as an Industrial Technical Personnel (active duty), I am an engineer who has solved real-world problems in both infrastructure and backend by picking up technologies quickly and digging into them all the way down.
+      Software Engineer at Wemeetmobility, working in 4PL logistics, where we plan and coordinate freight across many shippers and carriers. I design systems that decide which shipment goes on which vehicle and by which route.
     `,
-    'intro.more': 'Read more',
-    'intro.less': 'Show less',
-    'intro.description': `
-      My curiosity started in the 5th grade of elementary school. <br/>
-      The first spark was a playful thought, "how could I use a hack?", while playing Clash of Clans and Clash Royale. Around the same time, I started attending "Easy Robot Academy," where I controlled robots using C, and that's where my relationship with coding truly began.
-      <br/><br/>
-      In middle school, I continued with block coding through Scratch and Entry, then first encountered Kali Linux via the security YouTube channel "Kerberos" and studied hacking by solving problems on webhacking sites.<br/>
-      Through a friend's introduction, I got the chance to join a cybersecurity education program, where I came face to face with the reality that my peers held knowledge far deeper than mine. <br/>
-      Since I wasn't particularly outstanding academically, I chose to attend a specialized vocational high school.
-      <br/><br/>
-      After entering vocational high school, I focused on raising both my grades and my programming skills together.<br/>
-      I took on the role of club president to gain organizational leadership experience, ranked first in the entire school in one subject, and consistently participated in conferences and competitions, earning awards along the way. <br/>
-      However, when I moved beyond regional competitions to the national stage, I once again ran head-on into the same wall I had felt during the middle school education program. <br/>
-      That period was not just when I learned technology; it was also when I learned how to study and how to communicate with people.
-      <br/><br/>
-      After joining my first company, I learned how to work and how to take responsibility. After experiencing my first resignation, I learned how to reflect on myself, how to set goals, and how to ask someone for help.
-    `,
-    // 'intro.description': `
-    //   My curiosity started in the 5th grade of elementary school. <br/>
-    //   The first spark was a playful thought, "how could I use a hack?", while playing Clash of Clans and Clash Royale. Around the same time, I started attending "Easy Robot Academy," where I controlled robots using C, and that's where my relationship with coding truly began.
-    //   <br/><br/>
-    //   In middle school, I continued with block coding through Scratch and Entry, then first encountered Kali Linux via the security YouTube channel "Kerberos" and studied hacking by solving problems on webhacking sites.<br/>
-    //   Through a friend's introduction, I got the chance to join a cybersecurity education program, where I came face to face with the reality that my peers held knowledge far deeper than mine. <br/>
-    //   Since I wasn't particularly outstanding academically, I chose to attend a specialized vocational high school.
-    //   <br/><br/>
-    //   After entering vocational high school, I focused on raising both my grades and my programming skills together.<br/>
-    //   I took on the role of club president to gain organizational leadership experience, ranked first in the entire school in one subject, and consistently participated in conferences and competitions, earning awards along the way. <br/>
-    //   However, when I moved beyond regional competitions to the national stage, I once again ran head-on into the same wall I had felt during the middle school education program. <br/>
-    //   That period was not just when I learned technology; it was also when I learned how to study and how to communicate with people.
-    //   <br/><br/>
-    //   After joining my first company, I learned how to work and how to take responsibility. After experiencing my first resignation, I learned how to reflect on myself, how to set goals, and how to ask someone for help.
-    //   <br/><br/>
-    //   Honestly, my starting point was "hacking looks cool," so for a long time I carried a lone-wolf mindset, believing I had to figure things out and succeed all on my own. <br/>
-    //   But now, when I see someone who is truly skilled, the first thing I think about is how much effort they must have accumulated over time. <br/>
-    //   I have also come to realize that the standard of "giving one's best" differs from person to person, and I am now searching for the way of doing my best that fits me.
-    // `,
+
+    'common.detail': 'Details',
 
     'skills.title': 'Skills',
     'skills.cat.ai': 'AI',
@@ -212,15 +179,15 @@ const translations = {
     'military.personnel': 'Industrial Technical Personnel (Active Duty)',
     'military.type': 'Military service : Active Duty',
     'military.industry': 'Industry : Information Processing',
-    'military.enlistDate': 'Enlistment Date : 2024-02-06',
-    'military.endDate': 'Service Completion Date : 2026-12-07',
 
     'education.title': 'Education',
     'education.knou.name': 'Korea National Open University',
+    'education.knou.category': 'Type : National University',
     'education.knou.status': 'On Leave',
     'education.knou.year': 'Year : Senior',
     'education.knou.major': 'Major : Computer Science',
     'education.hanbom.name': 'Hanbom High School',
+    'education.hanbom.category': 'Type : Specialized Vocational High School',
     'education.hanbom.status': 'Status : Graduated',
     'education.hanbom.major': 'Major : Big Data & Information',
 
@@ -230,7 +197,9 @@ const translations = {
     'experience.wemeet.employment': 'Employment : Probation',
     'experience.wemeet.department': 'Department : R&D Division - Roouty Team',
     'experience.wemeet.role': 'Role : Software Engineer, Infra',
+    'experience.wemeet.domain': 'Domain : TMS',
     'experience.lubentis.name': 'Lubentis',
+    'experience.lubentis.domain': 'Domain : WMS',
     'experience.lubentis.employment': 'Employment : Full-time',
     'experience.lubentis.department': 'Department : Logistics Division - AI Team',
     'experience.lubentis.role': 'Role : Software Engineer, Infra',
@@ -288,6 +257,20 @@ const translations = {
   }
 };
 
+// 날짜 컴포넌트
+//  - 기간형  : <time data-start data-end>  -> "시작 - 종료" (진행 중이면 data-end="" -> 자리표시자
+//              일 단위 0000.00.00 / 월 단위 0000.00)
+//  - 단일일자: <time data-start>           -> "시작" (종료일 개념 없음, data-end 속성 자체를 생략)
+function renderDates() {
+  document.querySelectorAll('time[data-start]').forEach(t => {
+    const start = t.dataset.start;
+    if (!('end' in t.dataset)) { t.textContent = start; return; }
+    const isDay = start.split('.').length === 3;
+    t.textContent = `${start} - ${t.dataset.end || (isDay ? '0000.00.00' : '0000.00')}`;
+  });
+}
+renderDates();
+
 // 언어 토글 (KR / EN)
 (function() {
   const toggle = document.getElementById('lang-toggle');
@@ -311,70 +294,27 @@ const translations = {
       const text = translations.en[key];
       if (text === undefined) return;
 
-      // 내부의 <time>, .role 요소는 보존
-      const time = el.querySelector('time');
+      // 내부의 .role 요소는 보존
       const role = el.querySelector('.role');
-      const timeHtml = time ? ' ' + time.outerHTML : '';
-      const roleHtml = role ? ' ' + role.outerHTML : '';
-      el.innerHTML = text + timeHtml + roleHtml;
+      el.innerHTML = text + (role ? ' ' + role.outerHTML : '');
     });
   }
 
-  toggle.addEventListener('click', () => {
-    currentLang = currentLang === 'kr' ? 'en' : 'kr';
-
-    nameKr.classList.toggle('hidden', currentLang === 'en');
-    nameEn.classList.toggle('hidden', currentLang === 'kr');
-
-    options[0].classList.toggle('active', currentLang === 'kr');
-    options[1].classList.toggle('active', currentLang === 'en');
-
-    applyLang(currentLang);
-
-    document.documentElement.lang = currentLang === 'kr' ? 'ko' : 'en';
-  });
-})();
-
-// 자기소개 "간략히" 버튼으로 details 닫기
-(function() {
-  const collapseBtn = document.querySelector('.intro-more .intro-collapse');
-  if (!collapseBtn) return;
-  const details = collapseBtn.closest('details');
-  collapseBtn.addEventListener('click', () => {
-    details.open = false;
-    details.querySelector('summary').focus();
-  });
-})();
-
-// 병역 남은일자 및 잔여일자 계산
-(function() {
-  const startDate = new Date('2024-02-06'); // 편입일자
-  const endDate = new Date('2026-12-07');   // 복무만료일자
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const msPerDay = 1000 * 60 * 60 * 24;
-
-  // 남은일자: 만료일 - 오늘
-  const remainingDays = Math.ceil((endDate - today) / msPerDay);
-
-  // 잔여일자 계산 (현역병 입영 대상 공식)
-  // (종전의 의무복무기간 - 복무한 일수) / 종전의 의무복무기간 × 현역병 의무복무기간
-  const totalServiceDays = Math.ceil((endDate - startDate) / msPerDay); // 종전의 의무복무기간
-  const servedDays = Math.ceil((today - startDate) / msPerDay);         // 복무한 일수
-  const activeServiceDays = 548; // 현역병 의무복무기간 (18개월 ≈ 548일)
-
-  const remainingServiceDays = Math.ceil(
-    ((totalServiceDays - servedDays) / totalServiceDays) * activeServiceDays
-  );
-
-  const remainingEl = document.getElementById('remaining-days');
-  if (remainingEl) {
-    remainingEl.textContent = remainingDays > 0 ? remainingDays : 0;
+  function setLang(lang) {
+    currentLang = lang;
+    nameKr.classList.toggle('hidden', lang === 'en');
+    nameEn.classList.toggle('hidden', lang === 'kr');
+    options[0].classList.toggle('active', lang === 'kr');
+    options[1].classList.toggle('active', lang === 'en');
+    applyLang(lang);
+    document.documentElement.lang = lang === 'kr' ? 'ko' : 'en';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
   }
 
-  const convertedEl = document.getElementById('converted-days');
-  if (convertedEl) {
-    convertedEl.textContent = remainingServiceDays > 0 ? remainingServiceDays : 0;
-  }
+  toggle.addEventListener('click', () => setLang(currentLang === 'kr' ? 'en' : 'kr'));
+
+  // 저장된 언어 복원
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (saved === 'en') setLang('en');
 })();

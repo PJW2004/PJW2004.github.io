@@ -16,10 +16,6 @@ body{
   color:var(--text);
   background:#fff;
   padding:0 1rem;
-  -webkit-user-select:none;
-  -moz-user-select:none;
-  -ms-user-select:none;
-  user-select:none;
 }
 
 /* 2. 레이아웃 ---------------------------------------------------------- */
@@ -31,7 +27,6 @@ h1{
   font-size:2.4rem;
   margin-bottom:.4rem;
 }
-h1 .en{font-family:var(--font-body);font-weight:400;}
 
 /* 언어 토글 버튼 */
 .header-row{
@@ -62,11 +57,6 @@ h1 .en{font-family:var(--font-body);font-weight:400;}
   color:#fff;
 }
 
-h2{
-  font-family:var(--font-head);
-  font-size:1.5rem;
-  margin:2.5rem 0 .8rem;
-}
 p{
   font-size:15px;
   line-height:1.7;
@@ -121,55 +111,6 @@ h3{
 }
 .career-projects{
   margin-top:.6rem;
-}
-.career-description{
-  margin-top:.5rem;
-  padding:.6rem .9rem;
-  background:#f5f7fa;
-  border-left:3px solid var(--link);
-  border-radius:0 6px 6px 0;
-  color:#333;
-  font-size:14px;
-  line-height:1.75;
-}
-
-/* intro 더 보기 / 간략히 -------------------------------------------- */
-details.intro-more{
-  margin-top:.4rem;
-  margin-bottom:0;
-  border-left:none;
-  padding-left:0;
-}
-details.intro-more > summary,
-.intro-collapse{
-  display:inline-block;
-  font-family:inherit;
-  font-size:15px;
-  font-weight:400;
-  color:var(--muted);
-  cursor:pointer;
-  padding:.2rem .5rem;
-  border-radius:4px;
-  list-style:none;
-  transition:color .2s, background-color .2s;
-}
-details.intro-more > summary::-webkit-details-marker{display:none;}
-details.intro-more > summary::before{display:none;}
-details.intro-more > summary:hover,
-.intro-collapse:hover{
-  color:var(--link);
-  background:#eef4fb;
-}
-details.intro-more[open] > summary{
-  display:none;
-}
-details.intro-more > p{
-  margin-top:.4rem;
-}
-.intro-collapse{
-  margin-top:.4rem;
-  border:none;
-  background:transparent;
 }
 
 /* details / summary (경력 프로젝트) ----------------------------------- */
@@ -234,12 +175,6 @@ details p{
   color:#333;
   font-size:15px;
   padding:.25rem 0 .6rem;
-}
-
-/* 프로젝트/활동 항목 -------------------------------------------------- */
-.activity-item{
-  margin-top:1rem;
-  padding-top:.6rem;
 }
 
 /* 4. 카테고리 탭 (최소 디자인) ---------------------------------------- */
@@ -313,19 +248,6 @@ details p{
   color:#c8c8c8;
   min-height:80px;
 }
-.terminal-line{
-  margin-bottom:.6rem;
-  display:flex;
-  align-items:center;
-}
-.prompt{
-  color:#5af78e;
-  margin-right:.4rem;
-  user-select:none;
-}
-.command{
-  color:#5af78e;
-}
 .terminal-output{
   list-style:none;
 }
@@ -352,6 +274,8 @@ details p{
   transform:translateY(-2px);
   opacity:.8;
 }
+.stack-item.no-detail{cursor:default;}
+.stack-item.no-detail:hover{transform:none;opacity:1;}
 .stack-item.active{
   background:#f0f0f0;
   border-radius:4px;
@@ -391,9 +315,6 @@ details p{
   list-style:none;
   padding-left:1.8rem;
   margin-top:.2rem;
-}
-.skill-items.hidden{
-  display:none;
 }
 .skill-item{
   color:#aaa;

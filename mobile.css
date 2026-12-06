@@ -19,11 +19,6 @@
   h1 {
     font-size: 1.75rem;
   }
-  h1 .en {
-    display: block;
-    font-size: .9rem;
-    margin-top: .15rem;
-  }
   .social {
     gap: .8rem;
     font-size: .85rem;
@@ -54,11 +49,6 @@
   }
   .career-header a {
     font-size: 14px;
-  }
-  .career-description {
-    padding: .5rem .7rem;
-    font-size: 13px;
-    line-height: 1.65;
   }
 
   /* 자격증 블록 */
